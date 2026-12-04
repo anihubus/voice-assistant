@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+:root {
+  --background: #000000;
+  --foreground: #f4f6fb;
+  --sally-red: #ff3046;
+  --sally-cyan: #00e5ff;
+  --font-space-grotesk: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-orbitron: "Orbitron", "Segoe UI", system-ui, sans-serif;
+  --font-jetbrains-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-display: var(--font-orbitron), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), monospace;
+}
+
+html,
+body {
+  background-color: #000000;
+  color: #f4f6fb;
+  overflow-x: hidden;
+}
+
+/* Futuristic HUD grid backdrop */
+.sally-grid-bg {
+  background-image:
+    radial-gradient(circle at 50% 25%, rgba(255, 48, 70, 0.12), transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(0, 229, 255, 0.08), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+}
+
+.glass-panel {
+  background: rgba(12, 13, 18, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.glass-panel-red {
+  background: rgba(20, 8, 12, 0.78);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 48, 70, 0.28);
+}
+
+@keyframes sally-spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sally-spin-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes sally-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes sally-ripple {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.75;
+  }
+  100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.animate-sally-spin {
+  animation: sally-spin-slow 16s linear infinite;
+}
+
+.animate-sally-spin-fast {
+  animation: sally-spin-slow 3.5s linear infinite;
+}
+
+.animate-sally-spin-reverse {
+  animation: sally-spin-reverse 22s linear infinite;
+}
+
+.animate-sally-breathe {
+  animation: sally-breathe 3.6s ease-in-out infinite;
+}
+
+.animate-sally-ripple {
+  animation: sally-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 48, 70, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 48, 70, 0.6);
+}

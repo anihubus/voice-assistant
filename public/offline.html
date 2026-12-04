@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SALLY — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000000;
+        color: #f4f4f6;
+        font-family: system-ui, -apple-system, sans-serif;
+        padding: 24px;
+        text-align: center;
+      }
+      .card {
+        max-width: 420px;
+        padding: 28px;
+        border-radius: 20px;
+        border: 1px solid rgba(255, 48, 70, 0.35);
+        background: rgba(16, 16, 22, 0.9);
+        box-shadow: 0 0 40px rgba(255, 48, 70, 0.2);
+      }
+      .core {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 18px;
+        border-radius: 999px;
+        background: radial-gradient(circle, #ff7080, #ff3046 65%, transparent 100%);
+        box-shadow: 0 0 25px #ff3046;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+        letter-spacing: 0.14em;
+        color: #ff3046;
+      }
+      p {
+        margin: 0 0 18px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #b4b9c8;
+      }
+      button {
+        background: #ff3046;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 18px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="core"></div>
+      <h1>SALLY OFFLINE</h1>
+      <p>
+        Signal lost, Boss. Voice recognition, Gemini intelligence, ElevenLabs speech, and Google integrations require an active internet connection.
+      </p>
+      <button onclick="window.location.reload()">Retry Uplink</button>
+    </div>
+  </body>
+</html>
+
